@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Transaction Analysis</title>
+</head>
+
+<body>
+
+<h2>Online Payment Fraud Detection</h2>
+
+<form method="POST">
+
+    <label>Transaction Amount</label>
+
+    <input type="number"
+           name="amount"
+           min="0.01"
+           step="0.01"
+           required>
+
+    <br><br>
+
+    <label>Transaction Hour (0-23)</label>
+
+    <input type="number"
+           name="transaction_hour"
+           min="0"
+           max="23"
+           required>
+
+    <br><br>
+
+    <label>Location Mismatch</label>
+
+    <select name="location_mismatch">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <br><br>
+
+    <label>Device Change</label>
+
+    <select name="device_change">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <br><br>
+
+    <label>Failed Attempts</label>
+
+    <input type="number"
+           name="failed_attempts"
+           min="0"
+           required>
+
+    <br><br>
+
+    <label>Recent Transaction Frequency</label>
+
+    <input type="number"
+           name="transaction_frequency"
+           min="0"
+           required>
+
+    <br><br>
+
+    <label>Account Age (Days)</label>
+
+    <input type="number"
+           name="account_age"
+           min="0"
+           required>
+
+    <br><br>
+
+    <label>International Transaction</label>
+
+    <select name="international">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Detect Fraud
+    </button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h2>Analysis Result</h2>
+
+<h3>Status: {{ result.status }}</h3>
+
+<h3>Fraud Risk Score: {{ result.risk_score }}%</h3>
+
+{% endif %}
+
+<br>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fraud Detection Dashboard</title>
+</head>
+
+<body>
+
+<h1>Online Payment Fraud Detection</h1>
+
+<h3>Dashboard</h3>
+
+<div>
+    <h3>Total Transactions: {{ total }}</h3>
+
+    <h3>Safe Transactions: {{ safe_count }}</h3>
+
+    <h3>Suspicious Transactions: {{ fraud_count }}</h3>
+</div>
+
+<br>
+
+<a href="/transaction">
+    Check New Transaction
+</a>
+
+<br><br>
+
+<a href="/history">
+    Transaction History
+</a>
+
+<br><br>
+
+<a href="/fraud-report">
+    Fraud Reports
+</a>
+
+<br><br>
+
+<a href="/logout">
+    Logout
+</a>
+
+</body>
+
+</html>
